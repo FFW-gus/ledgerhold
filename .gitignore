@@ -1,0 +1,7 @@
+/target/
+/node_modules/
+/.stellar/
+/.ledgerhold-*
+/test_snapshots/
+/.env*
+*.log

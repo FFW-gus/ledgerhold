@@ -1,0 +1,301 @@
+{
+  "contract": "CA26Y24BA6XFGYBVUZUDT5P34HAMDAJWGN4SZ6EO65W5A6U5AJGYDJVT",
+  "wasmHash": "b7f1dbd3d332ba4111deea90093c0c33266c2ab7106b02fe146097c4a008d187",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "invoiceId": 1042,
+  "amount": "250000000",
+  "accounts": {
+    "treasury": "GAKCW4NTWJMK7WBLTE4WQGAGFDHS55UZWZUWWLPC46FUZTCOKA7H76AV",
+    "editor": "GBON5N22DATCDI3ZQOKVCZRKFECWSKMGPSXZXNGTHCTBKKE43PTCIXTH",
+    "approver": "GBN2H6UNVFRIDUCMLOU3PDQFDQKLFLQYYO5URND2KU4FJLFTPJBTUDXC",
+    "operator": "GA2GB7JI4MWHAO36CRU7EWBCEDSMZICI6XCCUVJUX6YSN2UVIWY5LXVL",
+    "original": "GDGFZXLTXAEVE5ACDZAL24ATBHMWRVB6SMG7JW6NTZNDHEZDRJKIA7SK",
+    "replacement": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS"
+  },
+  "next": null,
+  "steps": [
+    {
+      "id": "setup",
+      "label": "Deploy and fund invoice",
+      "done": true
+    },
+    {
+      "id": "approve",
+      "label": "Approve destination v1",
+      "done": true
+    },
+    {
+      "id": "rotate",
+      "label": "Change beneficiary to v2",
+      "done": true
+    },
+    {
+      "id": "submitStale",
+      "label": "Submit the original payout",
+      "done": true
+    },
+    {
+      "id": "reapprove",
+      "label": "Approve destination v2",
+      "done": true
+    },
+    {
+      "id": "settle",
+      "label": "Pay with the new approval",
+      "done": true
+    },
+    {
+      "id": "checkReplay",
+      "label": "Check duplicate payment",
+      "done": true
+    }
+  ],
+  "busy": false,
+  "fault": null,
+  "receipts": [
+    {
+      "name": "upload",
+      "hash": "66180fda2d1f4a3e28a6a9fb4b4a8954a9ffbc5765c7c94f874d8cc73ce1d560",
+      "ledger": 6440287,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "deployment",
+      "hash": "29c9c2b45b137fd60c2d8384c013facacb113dee4f11bfc3adc56ef70ffd8fd2",
+      "ledger": 6440288,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "register",
+      "hash": "b8edbac00c7cd809059f7cfb508999834282823084b0f5761912db6b492d9106",
+      "ledger": 6440289,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "fund",
+      "hash": "2ae13f02ec47d45d62afd671f8cb2ec813ac2f03a60d8e99afa8be4d0a2d6cc4",
+      "ledger": 6440290,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "approveV1",
+      "hash": "9d170a04dfaf18f9f0c76952e9eefec23f984c1c0e073d2883aee6a49335791d",
+      "ledger": 6440291,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "wrongRole",
+      "status": "SIMULATION_REJECTED",
+      "ledger": 6440291
+    },
+    {
+      "name": "rotation",
+      "hash": "1e914986cad9355080e97984d6328a68fdfc539fefeea59ed843b12c5c5fd23e",
+      "ledger": 6440292,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "staleSettlement",
+      "hash": "6b20c3af44e4f4943808dc3c0a5b5b174b875ce9f2751fd93c426d1e68ddec7a",
+      "ledger": 6440293,
+      "status": "FAILED",
+      "code": 12
+    },
+    {
+      "name": "approveV2",
+      "hash": "8448743c4901d8f3db812f06a8b4459a50c02466ae45f228e1127ce95a72b30a",
+      "ledger": 6440294,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "oldVersionAfterReapproval",
+      "status": "SIMULATION_REJECTED",
+      "code": 12,
+      "ledger": 6440294
+    },
+    {
+      "name": "settlement",
+      "hash": "8c2e36f03f9c29037c88d4e4e7ad7c3d80ce573113957b3a53fd51c7fbf3348a",
+      "ledger": 6440295,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "duplicateSettlement",
+      "status": "SIMULATION_REJECTED",
+      "code": 13,
+      "ledger": 6440295
+    }
+  ],
+  "snapshot": {
+    "vendor": {
+      "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+      "version": 2
+    },
+    "invoice": {
+      "amount": "250000000",
+      "approval": {
+        "amount": "250000000",
+        "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+        "version": 2
+      },
+      "status": "Paid",
+      "vendor_id": 1
+    },
+    "balances": {
+      "vault": "0",
+      "original": "100000000000",
+      "replacement": "100250000000"
+    }
+  },
+  "baseline": {
+    "vault": "250000000",
+    "original": "100000000000",
+    "replacement": "100000000000"
+  },
+  "network": "testnet",
+  "observations": {
+    "setup": {
+      "vendor": {
+        "recipient": "GDGFZXLTXAEVE5ACDZAL24ATBHMWRVB6SMG7JW6NTZNDHEZDRJKIA7SK",
+        "version": 1
+      },
+      "invoice": {
+        "amount": "250000000",
+        "approval": null,
+        "status": "Open",
+        "vendor_id": 1
+      },
+      "balances": {
+        "vault": "250000000",
+        "original": "100000000000",
+        "replacement": "100000000000"
+      }
+    },
+    "approve": {
+      "vendor": {
+        "recipient": "GDGFZXLTXAEVE5ACDZAL24ATBHMWRVB6SMG7JW6NTZNDHEZDRJKIA7SK",
+        "version": 1
+      },
+      "invoice": {
+        "amount": "250000000",
+        "approval": {
+          "amount": "250000000",
+          "recipient": "GDGFZXLTXAEVE5ACDZAL24ATBHMWRVB6SMG7JW6NTZNDHEZDRJKIA7SK",
+          "version": 1
+        },
+        "status": "Open",
+        "vendor_id": 1
+      },
+      "balances": {
+        "vault": "250000000",
+        "original": "100000000000",
+        "replacement": "100000000000"
+      }
+    },
+    "rotate": {
+      "vendor": {
+        "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+        "version": 2
+      },
+      "invoice": {
+        "amount": "250000000",
+        "approval": {
+          "amount": "250000000",
+          "recipient": "GDGFZXLTXAEVE5ACDZAL24ATBHMWRVB6SMG7JW6NTZNDHEZDRJKIA7SK",
+          "version": 1
+        },
+        "status": "Open",
+        "vendor_id": 1
+      },
+      "balances": {
+        "vault": "250000000",
+        "original": "100000000000",
+        "replacement": "100000000000"
+      }
+    },
+    "submitStale": {
+      "vendor": {
+        "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+        "version": 2
+      },
+      "invoice": {
+        "amount": "250000000",
+        "approval": {
+          "amount": "250000000",
+          "recipient": "GDGFZXLTXAEVE5ACDZAL24ATBHMWRVB6SMG7JW6NTZNDHEZDRJKIA7SK",
+          "version": 1
+        },
+        "status": "Open",
+        "vendor_id": 1
+      },
+      "balances": {
+        "vault": "250000000",
+        "original": "100000000000",
+        "replacement": "100000000000"
+      }
+    },
+    "reapprove": {
+      "vendor": {
+        "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+        "version": 2
+      },
+      "invoice": {
+        "amount": "250000000",
+        "approval": {
+          "amount": "250000000",
+          "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+          "version": 2
+        },
+        "status": "Open",
+        "vendor_id": 1
+      },
+      "balances": {
+        "vault": "250000000",
+        "original": "100000000000",
+        "replacement": "100000000000"
+      }
+    },
+    "settle": {
+      "vendor": {
+        "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+        "version": 2
+      },
+      "invoice": {
+        "amount": "250000000",
+        "approval": {
+          "amount": "250000000",
+          "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+          "version": 2
+        },
+        "status": "Paid",
+        "vendor_id": 1
+      },
+      "balances": {
+        "vault": "0",
+        "original": "100000000000",
+        "replacement": "100250000000"
+      }
+    },
+    "checkReplay": {
+      "vendor": {
+        "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+        "version": 2
+      },
+      "invoice": {
+        "amount": "250000000",
+        "approval": {
+          "amount": "250000000",
+          "recipient": "GD2XHCSYGB5VQLFPDTPJNPTTVYWTA4CORVCPYYC6P3GJJK4CO34ZSJHS",
+          "version": 2
+        },
+        "status": "Paid",
+        "vendor_id": 1
+      },
+      "balances": {
+        "vault": "0",
+        "original": "100000000000",
+        "replacement": "100250000000"
+      }
+    }
+  }
+}
