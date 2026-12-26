@@ -5,10 +5,14 @@ import { Scenario } from './scenario.mjs';
 const port = Number(process.env.PORT ?? 4173);
 const staticFiles = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
+  ['/direct', ['direct.html', 'text/html; charset=utf-8']],
+  ['/dashboard.mjs', ['dashboard.mjs', 'text/javascript; charset=utf-8']],
+  ['/dashboard.css', ['dashboard.css', 'text/css; charset=utf-8']],
+  ['/evidence.json', ['../docs/fleet-proof.json', 'application/json; charset=utf-8']],
   ['/ui.mjs', ['ui.mjs', 'text/javascript; charset=utf-8']],
   ['/style.css', ['style.css', 'text/css; charset=utf-8']],
 ]);
-let scenario = new Scenario();
+const runs = { fleet: new Scenario(), direct: new Scenario('direct') };
 
 function send(res, status, type, body) {
   res.writeHead(status, {
@@ -27,34 +31,39 @@ function json(res, status, body) {
 const web = createServer(async (req, res) => {
   try {
     const host = req.headers.host;
-    if (![ `127.0.0.1:${port}`, `localhost:${port}` ].includes(host)) {
+    if (![`127.0.0.1:${port}`, `localhost:${port}`].includes(host)) {
       json(res, 403, { error: 'Use the local demo address.' });
       return;
     }
+    const mode = req.url.startsWith('/direct/api/') ? 'direct' : 'fleet';
+    const prefix = mode === 'direct' ? '/direct/api/' : '/api/';
+    const scenario = runs[mode];
     if (req.method === 'GET') {
-      if (req.url === '/api/state') return json(res, 200, scenario.state());
+      if (req.url === prefix + 'state') return json(res, 200, scenario.state());
       const file = staticFiles.get(req.url);
       if (file) return send(res, 200, file[1], await readFile(new URL(file[0], import.meta.url)));
     }
-    if (req.method === 'POST' && req.url.startsWith('/api/')) {
+    if (req.method === 'POST' && req.url.startsWith(prefix)) {
       if (req.headers.origin !== `http://${host}` || req.headers['x-ledgerhold-demo'] !== '1') {
         return json(res, 403, { error: 'Open the local demo to make changes.' });
       }
-      const action = req.url.slice('/api/'.length);
+      const action = req.url.slice(prefix.length);
       if (action === 'reset') {
         if (scenario.state().busy) return json(res, 409, { error: 'A transaction is in progress.' });
-        scenario = new Scenario();
-        return json(res, 200, scenario.state());
+        runs[mode] = new Scenario(mode);
+        return json(res, 200, runs[mode].state());
       }
       try {
         return json(res, 200, await scenario.advance(action));
-      } catch (error) {
-        return json(res, 409, { ...scenario.state(), error: error.message });
+      } catch {
+        return json(res, 409, {
+          ...scenario.state(),
+          error: scenario.state().fault || 'Refresh the page to resume.',
+        });
       }
     }
     return json(res, 404, { error: 'Page not found.' });
-  } catch (error) {
-    console.error(error);
+  } catch {
     return json(res, 500, { error: 'The local demo could not fulfill this request.' });
   }
 });

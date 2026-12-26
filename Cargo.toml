@@ -1,6 +1,10 @@
+[workspace]
+members = ["contracts/fleet", "contracts/processor-v1", "contracts/processor-v2"]
+resolver = "2"
+
 [package]
 name = "ledgerhold"
-version = "0.1.0"
+version = "2.0.0"
 edition = "2021"
 rust-version = "1.91"
 license = "MIT"

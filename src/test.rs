@@ -1,10 +1,217 @@
 use super::*;
 use soroban_sdk::testutils::{Address as _, MockAuth, MockAuthInvoke};
 use soroban_sdk::IntoVal;
+use soroban_sdk::{BytesN, Symbol};
+extern crate std;
+
+// Test-only clients for the actual compiled manager and processor WASMs.
+#[allow(dead_code)]
+#[soroban_sdk::contractclient(name = "TestFleetClient")]
+pub trait TestFleet {
+    fn spawn(env: Env, salt: BytesN<32>) -> Address;
+    fn upgrade(env: Env, expected: u32, next: BytesN<32>) -> u32;
+    fn generation(env: Env, processor: Address) -> u32;
+}
+
+#[allow(dead_code)]
+#[soroban_sdk::contractclient(name = "TestProcessorClient")]
+pub trait TestProcessor {
+    fn set_fee(env: Env, fee: i128);
+    fn sample(env: Env, payer: Address, recipient: Address, amount: i128);
+}
+
+fn compiled(name: &str) -> std::vec::Vec<u8> {
+    std::fs::read(std::format!("target/wasm32v1-none/release/{name}.wasm"))
+        .expect("Build the fleet and both processor contracts before running tests")
+}
+
+#[test]
+fn shared_upgrade_and_fee_change_require_independent_checks() {
+    let s = Setup::new();
+    let e = &s.env;
+    e.mock_all_auths();
+    let old = e
+        .deployer()
+        .upload_contract_wasm(compiled("processor_v1").as_slice());
+    let new = e
+        .deployer()
+        .upload_contract_wasm(compiled("processor_v2").as_slice());
+    let fees = Address::generate(e);
+    let manager = e.register(
+        compiled("fleet").as_slice(),
+        (&s.roles.editor, &s.vault, &s.roles.asset, &fees, &old),
+    );
+    let fleet = TestFleetClient::new(e, &manager);
+    let p = fleet.spawn(&BytesN::from_array(e, &[1; 32]));
+    let other = fleet.spawn(&BytesN::from_array(e, &[2; 32]));
+    let processor = TestProcessorClient::new(e, &p);
+    let c = s.client();
+    c.register_vendor(&VENDOR, &s.first);
+    e.invoke_contract::<()>(
+        &s.vault,
+        &Symbol::new(e, "fund_routed"),
+        (INVOICE, VENDOR, AMOUNT, &manager, &p).into_val(e),
+    );
+    let approve = |generation: u32, hash: &BytesN<32>, route: &Address| {
+        e.try_invoke_contract::<(), soroban_sdk::Error>(
+            &s.vault,
+            &Symbol::new(e, "approve_routed"),
+            (
+                INVOICE, 1u32, &s.first, AMOUNT, &manager, route, generation, hash,
+            )
+                .into_val(e),
+        )
+    };
+    let settle = |generation: u32| {
+        e.try_invoke_contract::<(), soroban_sdk::Error>(
+            &s.vault,
+            &Symbol::new(e, "settle_routed"),
+            (INVOICE, 1u32, generation).into_val(e),
+        )
+    };
+    let denied = |code| Err(Ok(soroban_sdk::Error::from_contract_error(code)));
+    assert!(approve(1, &old, &other).is_err());
+    assert_eq!(approve(1, &new, &p), denied(16));
+    assert_eq!(approve(1, &old, &p), Ok(Ok(())));
+    assert!(c.try_settle(&INVOICE, &1).is_err());
+    assert!(fleet.try_upgrade(&0, &new).is_err());
+    assert_eq!(fleet.upgrade(&1, &new), 2);
+    assert_eq!(fleet.generation(&other), 2);
+    assert_eq!(settle(1), denied(16));
+    assert_eq!(approve(2, &new, &p), Ok(Ok(())));
+    assert_eq!(settle(1), denied(12));
+    processor.set_fee(&10);
+    assert_eq!(settle(2), denied(17));
+    assert_eq!(s.balance(&s.vault), 250);
+    assert_eq!(s.balance(&s.first), 0);
+    assert_eq!(s.balance(&p), 0);
+    assert_eq!(s.balance(&fees), 0);
+    assert_eq!(c.invoice(&INVOICE).status, Status::Open);
+    token::StellarAssetClient::new(e, &s.roles.asset).mint(&s.roles.treasury, &250);
+    processor.sample(&s.roles.treasury, &s.second, &250);
+    assert_eq!(s.balance(&s.second), 240);
+    assert_eq!(s.balance(&fees), 10);
+    processor.set_fee(&0);
+    assert_eq!(settle(2), Ok(Ok(())));
+    assert_eq!(s.balance(&s.first), 250);
+    assert_eq!(s.balance(&s.vault), 0);
+    assert_eq!(settle(2), denied(13));
+    assert_eq!(c.invoice(&INVOICE).status, Status::Paid);
+}
+
+#[test]
+fn the_same_code_returning_cannot_revive_a_stale_route() {
+    let s = Setup::new();
+    let e = &s.env;
+    e.mock_all_auths();
+    let old = e
+        .deployer()
+        .upload_contract_wasm(compiled("processor_v1").as_slice());
+    let new = e
+        .deployer()
+        .upload_contract_wasm(compiled("processor_v2").as_slice());
+    let manager = e.register(
+        compiled("fleet").as_slice(),
+        (&s.roles.editor, &s.vault, &s.roles.asset, &s.second, &old),
+    );
+    let fleet = TestFleetClient::new(e, &manager);
+    let p = fleet.spawn(&BytesN::from_array(e, &[3; 32]));
+    s.client().register_vendor(&VENDOR, &s.first);
+    e.invoke_contract::<()>(
+        &s.vault,
+        &Symbol::new(e, "fund_routed"),
+        (INVOICE, VENDOR, AMOUNT, &manager, &p).into_val(e),
+    );
+    e.invoke_contract::<()>(
+        &s.vault,
+        &Symbol::new(e, "approve_routed"),
+        (INVOICE, 1u32, &s.first, AMOUNT, &manager, &p, 1u32, &old).into_val(e),
+    );
+    fleet.upgrade(&1, &new);
+    fleet.upgrade(&2, &old);
+    let result = e.try_invoke_contract::<(), soroban_sdk::Error>(
+        &s.vault,
+        &Symbol::new(e, "settle_routed"),
+        (INVOICE, 1u32, 1u32).into_val(e),
+    );
+    assert_eq!(result, Err(Ok(soroban_sdk::Error::from_contract_error(16))));
+    assert_eq!(s.balance(&s.vault), AMOUNT);
+}
 
 const VENDOR: u32 = 1;
 const INVOICE: u32 = 42;
 const AMOUNT: i128 = 250;
+
+#[test]
+fn a_routed_invoice_cannot_take_the_direct_payment_path() {
+    let s = Setup::new();
+    s.env.mock_all_auths();
+    s.client().register_vendor(&VENDOR, &s.first);
+    let manager = Address::generate(&s.env);
+    let processor = Address::generate(&s.env);
+    let funded = s.env.try_invoke_contract::<(), soroban_sdk::Error>(
+        &s.vault,
+        &soroban_sdk::Symbol::new(&s.env, "fund_routed"),
+        (INVOICE, VENDOR, AMOUNT, manager, processor).into_val(&s.env),
+    );
+    assert_eq!(
+        funded,
+        Ok(Ok(())),
+        "Treasury must be able to reserve a routed invoice"
+    );
+    let client = s.client();
+    assert!(client.try_approve(&INVOICE, &1, &s.first, &AMOUNT).is_err());
+    assert!(client.try_settle(&INVOICE, &1).is_err());
+    assert_eq!(s.balance(&s.vault), AMOUNT);
+    client.cancel(&INVOICE);
+    assert_eq!(s.balance(&s.roles.treasury), AMOUNT);
+}
+
+#[test]
+fn vendor_rotation_invalidates_a_routed_release_even_when_code_is_unchanged() {
+    let s = Setup::new();
+    let e = &s.env;
+    e.mock_all_auths();
+    let hash = e
+        .deployer()
+        .upload_contract_wasm(compiled("processor_v1").as_slice());
+    let fees = Address::generate(e);
+    let manager = e.register(
+        compiled("fleet").as_slice(),
+        (&s.roles.editor, &s.vault, &s.roles.asset, &fees, &hash),
+    );
+    let fleet = TestFleetClient::new(e, &manager);
+    let route = fleet.spawn(&BytesN::from_array(e, &[7; 32]));
+    let c = s.client();
+    c.register_vendor(&VENDOR, &s.first);
+    c.fund_routed(&INVOICE, &VENDOR, &AMOUNT, &manager, &route);
+    c.approve_routed(&INVOICE, &1, &s.first, &AMOUNT, &manager, &route, &1, &hash);
+    c.rotate_vendor(&VENDOR, &1, &s.second);
+    assert_eq!(
+        c.try_settle_routed(&INVOICE, &1, &1),
+        Err(Ok(Error::StaleApproval))
+    );
+    assert_eq!(
+        c.try_approve_routed(&INVOICE, &2, &s.first, &AMOUNT, &manager, &route, &1, &hash),
+        Err(Ok(Error::IntentMismatch))
+    );
+    assert_eq!(
+        c.try_approve_routed(&INVOICE, &2, &s.second, &249, &manager, &route, &1, &hash),
+        Err(Ok(Error::IntentMismatch))
+    );
+    c.approve_routed(
+        &INVOICE, &2, &s.second, &AMOUNT, &manager, &route, &1, &hash,
+    );
+    assert_eq!(
+        c.try_settle_routed(&INVOICE, &1, &1),
+        Err(Ok(Error::StaleApproval))
+    );
+    c.settle_routed(&INVOICE, &2, &1);
+    assert_eq!(s.balance(&s.second), 250);
+    assert_eq!(s.balance(&s.first), 0);
+    assert_eq!(s.balance(&fees), 0);
+    assert_eq!(s.balance(&s.vault), 0);
+}
 
 struct Setup {
     env: Env,

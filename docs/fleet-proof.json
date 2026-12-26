@@ -1,0 +1,878 @@
+{
+  "mode": "fleet",
+  "network": "testnet",
+  "contract": "CD4ORET3BOZY3EAA52DSWGIMOU2FKUP3YLMNSZ2PHHZJL4PILB4ADN33",
+  "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "manager": "CBRB3JV4Z3Q6L622OUBBM35XXMBJRIRFMPA374VTHDE7Q3QVC3T2FOND",
+  "processors": [
+    "CBKSBNWF74C6DFW2FRECSCXEV4WOUBAUIYJOOQJVI3EBGAPS5BFGJCOX",
+    "CDY7UR6GMOVP4X6MT7NO2JXST5BLDBKQ3IWNXZEID4KEC2Z7Y3DJSZVO"
+  ],
+  "hashes": {
+    "ledgerhold": "88de19c34307c5ab06a89c7e6309fd171d2b01a88c92b40eb84af65464860755",
+    "fleet": "70168c233719c8dc16b2f8ad292d49f2f8fd73fec76509c5b515686a13d63cea",
+    "processor_v1": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35",
+    "processor_v2": "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+  },
+  "accounts": {
+    "treasury": "GDTH5MSP57EC3Q5S27RWFINVC4Q6OFQCPI6M4XYJB55RZD4NFZD76PNT",
+    "admin": "GCF5ZBCWY2MH4NXNSLKIUVQ3J7UQWA72MOTYGYFRVJHUQTVGVJX3GRSH",
+    "editor": "GB7YLMZUWW5WG2DZSZFTQ26XREIFZBO2NZJUW3WI6ZOGWQ5IF7X424HK",
+    "approver": "GCJVEGBXAIIXV2GJ4P6ZIFYY2SJQ3YWFRQ6OUEFEUCNRLFYBFVV4XN3A",
+    "operator": "GBP3JF7YPJWZYNJY3CRNHUVNAVOBANWFZTWIQFOJ2CEG2BV7CEI6EPOI",
+    "supplier": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+    "second": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+    "independent": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+    "fees": "GAKDVU2QGYVKCWL3GT7R7QMB2G55DVPPU77FTIZJCDX5AZ2MG2LWXG3Z",
+    "control": "GD6X6XKKGQ253S3CQXRJHFQBPNAND5GPTMGPMYZCQ5BRTJGXALIE4NLO"
+  },
+  "next": null,
+  "steps": [
+    {
+      "id": "setup",
+      "label": "Deploy and fund three invoices",
+      "done": true
+    },
+    {
+      "id": "approve",
+      "label": "Approve all three payouts",
+      "done": true
+    },
+    {
+      "id": "upgrade",
+      "label": "Upgrade both processors",
+      "done": true
+    },
+    {
+      "id": "submitStale",
+      "label": "Submit signed v1 orders",
+      "done": true
+    },
+    {
+      "id": "independent",
+      "label": "Pay the unaffected invoice",
+      "done": true
+    },
+    {
+      "id": "reapprove",
+      "label": "Approve v2 for LH-1042",
+      "done": true
+    },
+    {
+      "id": "control",
+      "label": "Enable fee and run comparison",
+      "done": true
+    },
+    {
+      "id": "shortfall",
+      "label": "Submit the protected payout",
+      "done": true
+    },
+    {
+      "id": "settle",
+      "label": "Remove fee and pay exactly 25",
+      "done": true
+    },
+    {
+      "id": "checkReplay",
+      "label": "Submit a second payment attempt",
+      "done": true
+    }
+  ],
+  "busy": false,
+  "progress": "",
+  "fault": null,
+  "receipts": [
+    {
+      "name": "fundAccounts",
+      "hash": "718c5356e65c3feb5ae876fa5067a1a3e46e5a0422c492aea1445971d4588318",
+      "ledger": 6453075,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "upload_ledgerhold",
+      "hash": "8bd280243675dbece7e4da2a86e95304f83ea6f506c1d49067e88e3d4f980348",
+      "ledger": 6453076,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "upload_fleet",
+      "hash": "b091fc3fe78c39db12aafe8882fb2540dfd71da2bad9e90fdd0baa3bcedbc4f0",
+      "ledger": 6453076,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "upload_processor_v1",
+      "hash": "d824facde2e3ae21890db269066c916017e4d818ca5f41e847dd107a67237464",
+      "ledger": 6453076,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "upload_processor_v2",
+      "hash": "e4b67a30378fbeee7d29165a3a58d3708a4a7722eb29765366821a2e033d69b4",
+      "ledger": 6453076,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "deployVault",
+      "hash": "05a04a9d59cdf6fb42b00dd7a2ccca0cf0393ab10741f990265147ff45b37eac",
+      "ledger": 6453077,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "deployFleet",
+      "hash": "b7a13928da7c8d1b481a4d941ee34c99bf458098b5cd808c59f720c5feb89551",
+      "ledger": 6453078,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "spawn1",
+      "hash": "a2600f6b7e518e672df85fa2d433cd85865ee146f1c8058c7b9ecf1e45a0b7c8",
+      "ledger": 6453079,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "spawn2",
+      "hash": "2f62c1424235f0c9b91abaa06cef834df060aceffd7f6c3d0392dad3f807215b",
+      "ledger": 6453080,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "register0",
+      "hash": "5e62b7364358e3da2905b39b9cb21b92ceed7a3b8126377e53da29d51fe0a4ec",
+      "ledger": 6453081,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "fund0",
+      "hash": "3708c36b0efc39be59f62a5c2ed4bf5b92b31a60f83766e480e1abf5ad5fdff2",
+      "ledger": 6453082,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "register1",
+      "hash": "c3dde489d307513b31f0b0e5d287e7c42191e899e44a68c7f6f26ae715050500",
+      "ledger": 6453083,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "fund1",
+      "hash": "a638f73a7b2f282b337c73d076068eb3583b8ad62297951d1cd3fc557ad07163",
+      "ledger": 6453084,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "register2",
+      "hash": "76322187ac63435b1100421649014e6b47fab20c7349fcbf20b9793fd1c7ecfb",
+      "ledger": 6453085,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "fund2",
+      "hash": "9f04d0436471306c4338004b7ed15102d7b716a66e4857c0896e3bcd41e9bcbf",
+      "ledger": 6453086,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "wrongApprover",
+      "status": "SIMULATION_REJECTED",
+      "ledger": 6453086
+    },
+    {
+      "name": "approve0",
+      "hash": "abf80dc3fa265d128e235feffbc4ef6fa227f20522ccfec38d90bbfb01a7df37",
+      "ledger": 6453087,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "approve1",
+      "hash": "a00323d3adb877e70954d4c81ede367e1a3a7c39fbe5697d3866c55889aedc1e",
+      "ledger": 6453088,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "approveDirect",
+      "hash": "edcc18fce4d06886bc533082e43c0e29e5667a4a0f361209f0171a1f37d9a410",
+      "ledger": 6453089,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "wrongAdmin",
+      "status": "SIMULATION_REJECTED",
+      "ledger": 6453089
+    },
+    {
+      "name": "wrongOperator",
+      "status": "SIMULATION_REJECTED",
+      "ledger": 6453089
+    },
+    {
+      "name": "directBypass",
+      "status": "SIMULATION_REJECTED",
+      "code": 18,
+      "ledger": 6453089
+    },
+    {
+      "name": "witnessV1",
+      "hash": "059288893fb05ddac2f49ca08c293e0b95ccc273cba1a17d0e9d4d18f8f5ed60",
+      "ledger": 6453090,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "upgrade",
+      "hash": "413237d2f9455a7986b02fcccff5d282609729621d24622333ea1f244a994a99",
+      "ledger": 6453091,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "staleCodeA",
+      "hash": "007815fa4bf27bc376f0ce89437892449648eb3ba651739ad234f9bb7520b5ec",
+      "ledger": 6453092,
+      "status": "FAILED",
+      "code": 16
+    },
+    {
+      "name": "staleCodeB",
+      "hash": "82174d67a7e8e1cb7bba2d6b4a80dc40bd53711701e0d4716cfb166ace46c449",
+      "ledger": 6453093,
+      "status": "FAILED",
+      "code": 16
+    },
+    {
+      "name": "payIndependent",
+      "hash": "a4877766a68aa65526e34b474969823e555bb79d40d44b03602820479fd6cf75",
+      "ledger": 6453094,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "reapprove",
+      "hash": "3f54e8c0d7262337ecf6fab90311239861fd2475a30d4d6f5cf00f4d876b7101",
+      "ledger": 6453095,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "oldOrder",
+      "status": "SIMULATION_REJECTED",
+      "code": 12,
+      "ledger": 6453095
+    },
+    {
+      "name": "wrongFeeAdmin",
+      "status": "SIMULATION_REJECTED",
+      "ledger": 6453095
+    },
+    {
+      "name": "witnessV2",
+      "hash": "3ea8b947934b4146f9ca76c8f18f8c6b133144792f8c0a44a482ceacf23cbadb",
+      "ledger": 6453096,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "enableFee",
+      "hash": "23bce1a906b336077aaee14acff398d6dd047b32ca250f948ffe51e28f7907a2",
+      "ledger": 6453097,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "sample",
+      "hash": "259baf47b2e327dfcb0bf40410ae4358a808a4ab5155838e324adb13da7a8dbc",
+      "ledger": 6453098,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "shortfall",
+      "hash": "8f4aa2acb4fecc959e8debcec47b0b14f22b392e9f28e934197485f1bee5a7b8",
+      "ledger": 6453099,
+      "status": "FAILED",
+      "code": 17
+    },
+    {
+      "name": "removeFee",
+      "hash": "e5f5d980c5c057eee9a70ec1795f81fc126db414b04c7b60b29c6f1f267acf4e",
+      "ledger": 6453100,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "settlement",
+      "hash": "346e8e8c8a9cd20c45eb2552fbb243c1b097b8ddda22c3df81be72bb66357d29",
+      "ledger": 6453101,
+      "status": "SUCCESS"
+    },
+    {
+      "name": "duplicate",
+      "hash": "3ddc06cba4e86bab89a8bd8f6861504271fb48b2015da550b30b48e104f5f16f",
+      "ledger": 6453102,
+      "status": "FAILED",
+      "code": 13
+    },
+    {
+      "name": "otherStillHeld",
+      "status": "SIMULATION_REJECTED",
+      "code": 16,
+      "ledger": 6453102
+    }
+  ],
+  "snapshot": {
+    "invoices": [
+      {
+        "id": 1042,
+        "status": "Paid",
+        "amount": "250000000",
+        "kind": "Routed",
+        "generation": 2,
+        "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+        "approvedHash": "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+      },
+      {
+        "id": 1043,
+        "status": "Open",
+        "amount": "250000000",
+        "kind": "Routed",
+        "generation": 1,
+        "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+        "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+      },
+      {
+        "id": 1044,
+        "status": "Paid",
+        "amount": "250000000",
+        "kind": "Approved",
+        "generation": null,
+        "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+        "approvedHash": null
+      }
+    ],
+    "hashes": [
+      "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31",
+      "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+    ],
+    "generations": [
+      2,
+      2
+    ],
+    "balances": {
+      "supplier": "1250000000",
+      "second": "1000000000",
+      "vault": "250000000",
+      "independent": "1250000000",
+      "fees": "1010000000",
+      "processorB": "0",
+      "processorA": "0",
+      "control": "1240000000"
+    }
+  },
+  "baseline": {
+    "second": "1000000000",
+    "supplier": "1000000000",
+    "vault": "750000000",
+    "independent": "1000000000",
+    "control": "1000000000",
+    "processorA": "0",
+    "fees": "1000000000",
+    "processorB": "0"
+  },
+  "observations": {
+    "setup": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Pending",
+          "generation": null,
+          "recipient": null,
+          "approvedHash": null
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Pending",
+          "generation": null,
+          "recipient": null,
+          "approvedHash": null
+        },
+        {
+          "id": 1044,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Pending",
+          "generation": null,
+          "recipient": null,
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35",
+        "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+      ],
+      "generations": [
+        1,
+        1
+      ],
+      "balances": {
+        "second": "1000000000",
+        "supplier": "1000000000",
+        "vault": "750000000",
+        "independent": "1000000000",
+        "control": "1000000000",
+        "processorA": "0",
+        "fees": "1000000000",
+        "processorB": "0"
+      }
+    },
+    "approve": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1044,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Approved",
+          "generation": null,
+          "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35",
+        "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+      ],
+      "generations": [
+        1,
+        1
+      ],
+      "balances": {
+        "second": "1000000000",
+        "vault": "750000000",
+        "supplier": "1000000000",
+        "independent": "1000000000",
+        "processorA": "0",
+        "control": "1000000000",
+        "processorB": "0",
+        "fees": "1000000000"
+      }
+    },
+    "upgrade": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1044,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Approved",
+          "generation": null,
+          "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31",
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+      ],
+      "generations": [
+        2,
+        2
+      ],
+      "balances": {
+        "vault": "750000000",
+        "second": "1000000000",
+        "supplier": "1000000000",
+        "independent": "1000000000",
+        "fees": "1000000000",
+        "control": "1000000000",
+        "processorB": "0",
+        "processorA": "0"
+      }
+    },
+    "submitStale": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1044,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Approved",
+          "generation": null,
+          "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31",
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+      ],
+      "generations": [
+        2,
+        2
+      ],
+      "balances": {
+        "vault": "750000000",
+        "supplier": "1000000000",
+        "second": "1000000000",
+        "independent": "1000000000",
+        "control": "1000000000",
+        "fees": "1000000000",
+        "processorB": "0",
+        "processorA": "0"
+      }
+    },
+    "independent": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1044,
+          "status": "Paid",
+          "amount": "250000000",
+          "kind": "Approved",
+          "generation": null,
+          "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31",
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+      ],
+      "generations": [
+        2,
+        2
+      ],
+      "balances": {
+        "vault": "500000000",
+        "supplier": "1000000000",
+        "second": "1000000000",
+        "independent": "1250000000",
+        "processorA": "0",
+        "control": "1000000000",
+        "fees": "1000000000",
+        "processorB": "0"
+      }
+    },
+    "reapprove": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 2,
+          "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+          "approvedHash": "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1044,
+          "status": "Paid",
+          "amount": "250000000",
+          "kind": "Approved",
+          "generation": null,
+          "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31",
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+      ],
+      "generations": [
+        2,
+        2
+      ],
+      "balances": {
+        "vault": "500000000",
+        "second": "1000000000",
+        "supplier": "1000000000",
+        "independent": "1250000000",
+        "fees": "1000000000",
+        "processorB": "0",
+        "processorA": "0",
+        "control": "1000000000"
+      }
+    },
+    "control": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 2,
+          "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+          "approvedHash": "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1044,
+          "status": "Paid",
+          "amount": "250000000",
+          "kind": "Approved",
+          "generation": null,
+          "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31",
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+      ],
+      "generations": [
+        2,
+        2
+      ],
+      "balances": {
+        "supplier": "1000000000",
+        "vault": "500000000",
+        "second": "1000000000",
+        "independent": "1250000000",
+        "processorB": "0",
+        "processorA": "0",
+        "fees": "1010000000",
+        "control": "1240000000"
+      }
+    },
+    "shortfall": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 2,
+          "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+          "approvedHash": "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1044,
+          "status": "Paid",
+          "amount": "250000000",
+          "kind": "Approved",
+          "generation": null,
+          "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31",
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+      ],
+      "generations": [
+        2,
+        2
+      ],
+      "balances": {
+        "supplier": "1000000000",
+        "vault": "500000000",
+        "second": "1000000000",
+        "independent": "1250000000",
+        "fees": "1010000000",
+        "processorB": "0",
+        "control": "1240000000",
+        "processorA": "0"
+      }
+    },
+    "settle": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Paid",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 2,
+          "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+          "approvedHash": "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1044,
+          "status": "Paid",
+          "amount": "250000000",
+          "kind": "Approved",
+          "generation": null,
+          "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31",
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+      ],
+      "generations": [
+        2,
+        2
+      ],
+      "balances": {
+        "vault": "250000000",
+        "second": "1000000000",
+        "supplier": "1250000000",
+        "independent": "1250000000",
+        "processorA": "0",
+        "control": "1240000000",
+        "fees": "1010000000",
+        "processorB": "0"
+      }
+    },
+    "checkReplay": {
+      "invoices": [
+        {
+          "id": 1042,
+          "status": "Paid",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 2,
+          "recipient": "GDEPFDX7L7EV2XHR4DSOIAEOAUVAJDIM2IONWCENOMDG4LFV5HCBQGQF",
+          "approvedHash": "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+        },
+        {
+          "id": 1043,
+          "status": "Open",
+          "amount": "250000000",
+          "kind": "Routed",
+          "generation": 1,
+          "recipient": "GCZQFKY2E22Q56AHIDJJ5U3NC3SCDO5VUTK45ODAOTNRZLEXO4XGVKNU",
+          "approvedHash": "6fae553ebb0fd9707928141516dc7ff5e8596fa0f0270ae930ea74d781874a35"
+        },
+        {
+          "id": 1044,
+          "status": "Paid",
+          "amount": "250000000",
+          "kind": "Approved",
+          "generation": null,
+          "recipient": "GAWOXKZFYGA7ZSYIUOTKQQARWOU56I7FLWTNHHM4ISWBDAGTCXEPY5KE",
+          "approvedHash": null
+        }
+      ],
+      "hashes": [
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31",
+        "8cbf3b10df5e6d04f84dd03346584b02e57d3ae6882a2219238d8dd120edbe31"
+      ],
+      "generations": [
+        2,
+        2
+      ],
+      "balances": {
+        "supplier": "1250000000",
+        "second": "1000000000",
+        "vault": "250000000",
+        "independent": "1250000000",
+        "fees": "1010000000",
+        "processorB": "0",
+        "processorA": "0",
+        "control": "1240000000"
+      }
+    }
+  },
+  "checkpoints": {
+    "setup": 15,
+    "approve": 19,
+    "upgrade": 24,
+    "submitStale": 26,
+    "independent": 27,
+    "reapprove": 29,
+    "control": 33,
+    "shortfall": 34,
+    "settle": 36,
+    "checkReplay": 38
+  }
+}

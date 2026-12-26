@@ -1,7 +1,8 @@
 #![no_std]
 
 use soroban_sdk::{
-    contract, contracterror, contractevent, contractimpl, contracttype, token, Address, Env,
+    contract, contractclient, contracterror, contractevent, contractimpl, contracttype, token,
+    Address, BytesN, Env, Executable,
 };
 
 #[contracterror]
@@ -23,6 +24,42 @@ pub enum Error {
     AlreadyPaid = 13,
     Cancelled = 14,
     AlreadyApproved = 15,
+    CodeChanged = 16,
+    NetMismatch = 17,
+    WrongRoute = 18,
+}
+
+#[contractclient(name = "FleetClient")]
+pub trait Fleet {
+    fn generation(env: Env, processor: Address) -> u32;
+}
+
+#[contractclient(name = "ProcessorClient")]
+pub trait Processor {
+    fn pay(env: Env, to: Address, amount: i128);
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Route {
+    pub manager: Address,
+    pub processor: Address,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum PaymentPath {
+    Direct,
+    Via(Route),
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct RoutedApproval {
+    pub intent: Approval,
+    pub route: Route,
+    pub hash: BytesN<32>,
+    pub generation: u32,
 }
 
 #[contracttype]
@@ -55,6 +92,7 @@ pub struct Approval {
 pub enum ApprovalState {
     Pending,
     Approved(Approval),
+    Routed(RoutedApproval),
 }
 
 #[contracttype]
@@ -69,6 +107,7 @@ pub enum Status {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Invoice {
     pub vendor_id: u32,
+    pub route: PaymentPath,
     pub amount: i128,
     pub approval: ApprovalState,
     pub status: Status,
@@ -104,6 +143,20 @@ pub struct InvoiceApproved {
     #[topic]
     pub invoice_id: u32,
     pub approval: Approval,
+}
+
+#[contractevent]
+pub struct RouteApproved {
+    #[topic]
+    pub invoice_id: u32,
+    pub approval: RoutedApproval,
+}
+
+#[contractevent]
+pub struct RoutePaid {
+    #[topic]
+    pub invoice_id: u32,
+    pub approval: RoutedApproval,
 }
 
 #[contractevent]
@@ -215,6 +268,39 @@ impl LedgerHold {
         vendor_id: u32,
         amount: i128,
     ) -> Result<(), Error> {
+        Self::reserve(env, invoice_id, vendor_id, amount, PaymentPath::Direct)
+    }
+
+    pub fn fund_routed(
+        env: Env,
+        invoice_id: u32,
+        vendor_id: u32,
+        amount: i128,
+        manager: Address,
+        processor: Address,
+    ) -> Result<(), Error> {
+        if manager == processor
+            || processor == env.current_contract_address()
+            || manager == env.current_contract_address()
+        {
+            return Err(Error::WrongRoute);
+        }
+        Self::reserve(
+            env,
+            invoice_id,
+            vendor_id,
+            amount,
+            PaymentPath::Via(Route { manager, processor }),
+        )
+    }
+
+    fn reserve(
+        env: Env,
+        invoice_id: u32,
+        vendor_id: u32,
+        amount: i128,
+        route: PaymentPath,
+    ) -> Result<(), Error> {
         let roles = read_roles(&env);
         roles.treasury.require_auth();
         if amount <= 0 {
@@ -231,6 +317,7 @@ impl LedgerHold {
             &key,
             &Invoice {
                 vendor_id,
+                route,
                 amount,
                 approval: ApprovalState::Pending,
                 status: Status::Open,
@@ -256,6 +343,9 @@ impl LedgerHold {
         read_roles(&env).approver.require_auth();
         let mut invoice = read_invoice(&env, invoice_id)?;
         ensure_open(&invoice)?;
+        if invoice.route != PaymentPath::Direct {
+            return Err(Error::WrongRoute);
+        }
         let vendor = read_vendor(&env, invoice.vendor_id)?;
         if version != vendor.version || recipient != vendor.recipient || amount != invoice.amount {
             return Err(Error::IntentMismatch);
@@ -286,6 +376,9 @@ impl LedgerHold {
         roles.operator.require_auth();
         let mut invoice = read_invoice(&env, invoice_id)?;
         ensure_open(&invoice)?;
+        if invoice.route != PaymentPath::Direct {
+            return Err(Error::WrongRoute);
+        }
         let ApprovalState::Approved(approval) = invoice.approval.clone() else {
             return Err(Error::NoApproval);
         };
@@ -314,6 +407,117 @@ impl LedgerHold {
         Ok(())
     }
 
+    // The host resolves a shared executable reference to the actual live WASM hash.
+    pub fn route_code(_env: Env, processor: Address) -> Result<BytesN<32>, Error> {
+        match processor.executable() {
+            Some(Executable::Wasm(hash)) => Ok(hash),
+            _ => Err(Error::CodeChanged),
+        }
+    }
+
+    pub fn approve_routed(
+        env: Env,
+        invoice_id: u32,
+        version: u32,
+        recipient: Address,
+        amount: i128,
+        manager: Address,
+        processor: Address,
+        generation: u32,
+        hash: BytesN<32>,
+    ) -> Result<(), Error> {
+        read_roles(&env).approver.require_auth();
+        let mut invoice = read_invoice(&env, invoice_id)?;
+        ensure_open(&invoice)?;
+        let route = Route { manager, processor };
+        if invoice.route != PaymentPath::Via(route.clone())
+            || recipient == route.processor
+            || recipient == route.manager
+        {
+            return Err(Error::WrongRoute);
+        }
+        let vendor = read_vendor(&env, invoice.vendor_id)?;
+        if version != vendor.version || recipient != vendor.recipient || amount != invoice.amount {
+            return Err(Error::IntentMismatch);
+        }
+        let approval = RoutedApproval {
+            intent: Approval {
+                amount,
+                recipient,
+                version,
+            },
+            route,
+            hash,
+            generation,
+        };
+        check_release(&env, &approval)?;
+        let next = ApprovalState::Routed(approval.clone());
+        if invoice.approval == next {
+            return Err(Error::AlreadyApproved);
+        }
+        invoice.approval = next;
+        env.storage()
+            .persistent()
+            .set(&Key::Invoice(invoice_id), &invoice);
+        RouteApproved {
+            invoice_id,
+            approval,
+        }
+        .publish(&env);
+        Ok(())
+    }
+
+    pub fn settle_routed(
+        env: Env,
+        invoice_id: u32,
+        expected_version: u32,
+        expected_generation: u32,
+    ) -> Result<(), Error> {
+        let roles = read_roles(&env);
+        roles.operator.require_auth();
+        let mut invoice = read_invoice(&env, invoice_id)?;
+        ensure_open(&invoice)?;
+        let ApprovalState::Routed(approval) = invoice.approval.clone() else {
+            return Err(Error::NoApproval);
+        };
+        let vendor = read_vendor(&env, invoice.vendor_id)?;
+        let a = &approval.intent;
+        if invoice.route != PaymentPath::Via(approval.route.clone())
+            || a.version != expected_version
+            || a.version != vendor.version
+            || a.recipient != vendor.recipient
+            || a.amount != invoice.amount
+            || expected_generation != approval.generation
+        {
+            return Err(Error::StaleApproval);
+        }
+        let token = token::TokenClient::new(&env, &roles.asset);
+        let vault = env.current_contract_address();
+        let before = token.balance(&vault);
+        let received = token.balance(&a.recipient);
+        check_release(&env, &approval)?;
+        // Push only this invoice. The processor never gets an allowance over other deposits.
+        let processor = &approval.route.processor;
+        token.transfer(&vault, processor, &a.amount);
+        ProcessorClient::new(&env, processor).pay(&a.recipient, &a.amount);
+        // Returning an error rolls back both nested calls, including any fee transfer.
+        if before.checked_sub(token.balance(&vault)) != Some(a.amount)
+            || token.balance(&a.recipient).checked_sub(received) != Some(a.amount)
+        {
+            return Err(Error::NetMismatch);
+        }
+        invoice.status = Status::Paid;
+        env.storage()
+            .persistent()
+            .set(&Key::Invoice(invoice_id), &invoice);
+        RoutePaid {
+            invoice_id,
+            approval,
+        }
+        .publish(&env);
+        Ok(())
+    }
+
     pub fn cancel(env: Env, invoice_id: u32) -> Result<(), Error> {
         let roles = read_roles(&env);
         roles.treasury.require_auth();
@@ -335,6 +539,16 @@ impl LedgerHold {
         .publish(&env);
         Ok(())
     }
+}
+
+fn check_release(env: &Env, approval: &RoutedApproval) -> Result<(), Error> {
+    let route = &approval.route;
+    let generation = FleetClient::new(env, &route.manager).generation(&route.processor);
+    let hash = LedgerHold::route_code(env.clone(), route.processor.clone())?;
+    if generation != approval.generation || hash != approval.hash {
+        return Err(Error::CodeChanged);
+    }
+    Ok(())
 }
 
 fn validate_recipient(env: &Env, recipient: &Address) -> Result<(), Error> {

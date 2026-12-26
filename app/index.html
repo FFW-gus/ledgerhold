@@ -3,66 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101619">
-  <title>LedgerHold · Stellar Testnet</title>
-  <link rel="stylesheet" href="/style.css">
-  <script type="module" src="/ui.mjs"></script>
+  <meta name="theme-color" content="#0e1517">
+  <title>LedgerHold · Payout monitor</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/dashboard.mjs"></script>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="/" aria-label="LedgerHold home"><span class="mark" aria-hidden="true"><i></i><i></i></span>LedgerHold</a>
-      <span class="network"><i></i> Stellar Testnet</span>
+  <header>
+    <div class="wrap bar">
+      <a class="wordmark" href="/" aria-label="LedgerHold home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9 16 2l13 7-13 7zM3 16l13 7 13-7M3 23l13 7 13-7"/>
+        </svg>LedgerHold<sup>2.0</sup>
+      </a>
+      <nav aria-label="Demo"><a href="/" aria-current="page">Processor upgrade</a><a href="/direct">Address change</a></nav>
+      <span class="network"><i></i>Stellar Testnet</span>
     </div>
   </header>
   <main class="wrap">
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Verify before <em>release.</em></h1>
-      <p>See what happens when a supplier’s payout address changes after an invoice has been approved.</p>
-    </section>
-    <div class="workspace">
-      <article class="invoice card" aria-labelledby="invoice-title">
-        <div class="card-head">
-          <div>
-            <p class="eyebrow">Invoice LH-1042</p>
-            <h2 id="invoice-title">Northline Studio</h2>
+    <div class="line intro">
+      <div><p class="kicker">Treasury / Payments</p><h1>Payout monitor</h1></div>
+      <div class="seg" aria-label="Data source"><button id="live" aria-pressed="true">Live run</button><button id="replay" aria-pressed="false">Replay evidence</button></div>
+    </div>
+    <div id="playback" hidden>Recorded Testnet run · No transactions will be sent.</div>
+    <div class="layout">
+      <div class="stack">
+        <section class="panel hero" id="decision" data-tone="ready">
+          <div class="line">
+            <div class="badge" id="verdict">Ready to start</div>
+            <a id="tx" class="mono" target="_blank" rel="noopener" hidden></a>
           </div>
-          <div class="amount">25.00 <small>XLM</small></div>
-        </div>
-        <div class="banner" id="decision">
-          <div class="decision-icon" id="decision-icon" aria-hidden="true">·</div>
-          <div><p id="status">Awaiting setup</p><p id="explanation">Deploy the vault and escrow 25 test XLM to start.</p></div>
-        </div>
-        <div class="addresses">
-          <section aria-labelledby="approved-label">
-            <h3 id="approved-label">Approved destination</h3>
-            <div class="destination" id="approved"></div>
-          </section>
-          <section aria-labelledby="live-label">
-            <h3 id="live-label">Current destination</h3>
-            <div class="destination" id="current"></div>
-          </section>
-        </div>
-        <dl class="balances">
-          <div><dt>In vault</dt><dd id="vault">—</dd></div>
-          <div><dt>Paid to original</dt><dd id="original">—</dd></div>
-          <div><dt>Paid to replacement</dt><dd id="replacement">—</dd></div>
-        </dl>
-      </article>
-      <aside class="card route" aria-labelledby="flow-title">
-        <h2 id="flow-title">Run the scenario</h2>
+          <div aria-live="polite">
+            <h2 id="headline">Same address. Different code.</h2>
+            <p id="reason">See how one software update can change two payouts. The vault checks the approved code and the amount that actually arrives.</p>
+          </div>
+          <div class="flow" aria-label="Protected invoice LH-1042">
+            <div><span class="key">LH-1042 · Target</span><strong>25.00 <small>XLM</small></strong></div>
+            <span class="wire"></span>
+            <div class="processor"><span class="key">Processor A</span><strong id="version">Awaiting setup</strong></div>
+            <span class="wire"></span>
+            <div><span class="key">Northline received</span><strong id="received">—</strong></div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="queue">
+          <div class="line"><h3 id="queue">Payout queue</h3><span class="key" id="reserved">3 invoices · 25 XLM each</span></div>
+          <div id="invoices"></div>
+          <details id="programs" hidden>
+            <summary>Inspect processor addresses and code</summary><div id="hashes"></div>
+          </details>
+        </section>
+        <section class="panel" id="comparison">
+          <div class="line"><h3>Where did the 25 XLM go?</h3><span class="key">Recipient / Fee</span></div>
+          <div class="compare"><span>Separate test payment</span><div class="track" id="sampleTrack"><i></i></div><b id="sample">—</b></div>
+          <div class="compare"><span>Protected invoice</span><div class="track" id="safeTrack"><i></i></div><b id="protected">—</b></div>
+          <p class="fine" id="note">A separate account will pay through the same processor without the vault. Its funds are outside the invoice queue.</p>
+        </section>
+      </div>
+      <aside class="panel">
+        <div class="line"><h3 id="runTitle">Guided run</h3><span id="counter" class="mono"></span></div>
+        <progress aria-label="Completed steps" id="meter" max="10" value="0"></progress>
         <ol id="steps"></ol>
-        <button id="advance" type="button" disabled>Loading…</button>
-        <p id="action-context" aria-live="polite"></p>
-        <button class="text-action" id="reset" type="button" hidden>Start a new run</button>
+        <div id="action">
+          <button type="button" class="primary" id="advance" disabled>Connecting…</button>
+          <p id="hint" aria-live="polite"></p>
+          <button id="reset" class="link" hidden>Start a new run</button>
+          <button id="previous" class="link" hidden>← Previous step</button>
+        </div>
       </aside>
     </div>
-    <section class="card proof" aria-labelledby="proof-title">
-      <div class="proof-head"><h2 id="proof-title">Ledger evidence</h2><a id="contract" target="_blank" rel="noopener" hidden>View contract ↗</a></div>
-      <p id="empty">Explorer links appear as Stellar closes each transaction.</p>
+    <section class="panel evidence">
+      <div class="line"><h3>Ledger evidence <span id="count"></span></h3><a id="contract" target="_blank" rel="noopener" hidden>Open vault ↗</a></div>
+      <p class="fine" id="empty">Testnet receipts and RPC simulations will appear here as you go.</p>
       <ol id="receipts"></ol>
     </section>
-    <footer>Demo accounts use test XLM funded by Friendbot.</footer>
+    <footer>Demonstration only · Test XLM · Fictional suppliers · Network fees paid separately by signing accounts.</footer>
   </main>
 </body>
 </html>

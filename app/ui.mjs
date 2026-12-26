@@ -113,7 +113,7 @@ async function action(name) {
   message = '';
   render();
   try {
-    const reply = await fetch(`/api/${name}`, { method: 'POST', headers: { 'X-LedgerHold-Demo': '1' } });
+    const reply = await fetch(`/direct/api/${name}`, { method: 'POST', headers: { 'X-LedgerHold-Demo': '1' } });
     const body = await reply.json();
     if (body.steps) state = body;
     if (!reply.ok) message = body.error;
@@ -128,7 +128,7 @@ async function action(name) {
 byId('advance').addEventListener('click', () => action(state.next));
 byId('reset').addEventListener('click', () => action('reset'));
 try {
-  state = await fetch('/api/state').then(reply => reply.json());
+  state = await fetch('/direct/api/state').then(reply => reply.json());
   render();
 } catch {
   byId('action-context').textContent = 'Could not load the demo. Check that the local server is running.';
