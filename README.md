@@ -1,5 +1,7 @@
 # LedgerHold 2.0
 
+The **cross-chain invoice** extension handles a supplier address change while test USDC is in flight from Ethereum Sepolia to Stellar. The vault can receive the funds and still refuse the stale payment. See [the cross-chain walkthrough and run instructions](docs/wild.md).
+
 Finance teams often approve invoices before releasing payment. In that interval, a supplier can change its Stellar address, or a payment processor can change how it forwards money. LedgerHold is a Soroban vault that checks both when a payment actually executes.
 
 An approval records the invoice ID, amount, recipient and recipient record version. A routed invoice also records its manager, processor, deployment generation and resolved WASM hash. The operator can release funds only while the approval matches current state. The vault verifies its own XLM debit and the recipient's XLM credit before marking the invoice paid. A shortfall reverts the entire transfer. A second settlement fails.

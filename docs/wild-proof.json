@@ -1,0 +1,102 @@
+{
+  "networks": [
+    "ethereum-sepolia",
+    "stellar-testnet"
+  ],
+  "contract": "CAOMP2TBK2WU7DCS2POY2KE4EMZQ2U7ITFWMKHL32KVPYGVM2EF6KAEA",
+  "wasm": "618b03548df0950bd37245c2f0f97a2b14a60f6cf1fdfd180cd994583e450801",
+  "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+  "accounts": {
+    "treasury": "GDXXCJMXBURW7SIOCFD7KFKERYI5YBCCTIQB3VTZKSKJR5V5ICAICN5Y",
+    "approver": "GAI4MQ7T56HBQAI2TQ5D4Y64NHTYU4UIULQ37CR4UUZV67ZJDEBQMU7U",
+    "editor": "GCNAME6EYDLHKLQ523M5QHWH2RYBLBITVEPOUWO4H5HRTLPEBVQQAQDB",
+    "operator": "GAOH26AR3QTFBLF32BFYL6BC4UX7R2X64S7L6IMWGFKIWBUMY4K5YOA2",
+    "old": "GAXFFSDEMACNWJBGDPM3NCQUYBIVLY7PY6H7DUGAAIDH2XL2IW57V2Y4",
+    "replacement": "GCLRVREBOREJRZPQ7KYZZ53X5VG7ZVMK2QQVFMV5YUDGYGXEAKHK2GBI"
+  },
+  "amount": "25000000",
+  "sourceAmount": "2500000",
+  "payer": "0x8929653173e7401ea83655370d452d395d0b5B1e",
+  "source": {
+    "approval": "0xcaf2507140b6873aef02ac2a86e17a9e5cfd474e7ac8dc632ad75c88d2324f46",
+    "burn": "0xea582c0ab1a6eaf885f348a59ab6cc1bce38584f459305fe4fbdab7b41dd5568",
+    "blockNumber": "12436886"
+  },
+  "arrival": {
+    "message": "0x00000001000000000000001b93f702ab42095f462cc1ad9fd408989ddf167df6beb45be39282ac56b29149be0000000000000000000000008fe6b999dc680ccfdd5bf7eb0974218be2542daada6f9ee0786c812344d82817ef19b648b4af120f8bd10bf658e6b99eacff24b81cc7ea6156ad4f8c52d3dd8d289c23330d53e8996cc51d7bd2aafc1aacd10be5000007d0000007d0000000010000000000000000000000001c7d4b196cb0c7b01d743fbc6116a902379c72381cc7ea6156ad4f8c52d3dd8d289c23330d53e8996cc51d7bd2aafc1aacd10be500000000000000000000000000000000000000000000000000000000002625a00000000000000000000000008929653173e7401ea83655370d452d395d0b5b1e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "attestation": "0xf0142148a6caea10d69b4b3bb756d4bb4132b87bbce2334c1d43928c95baaa425a2a94ab9035a57828effdd93826c3a4fa7ad1d1cac455400a43bb242307ef911ca8a64b5a07875861564f82716102196d6c5c9e438ab9294b2282064197cfff13237c3a38d3fdf134bd3a5ffa62ef5330fe1c9e627ee438abd08f2a1fd7fa41991c"
+  },
+  "heldBalances": [
+    "25000000",
+    "0",
+    "0"
+  ],
+  "finalBalances": [
+    "0",
+    "0",
+    "25000000"
+  ],
+  "receipts": {
+    "upload": {
+      "hash": "f9169d5d7e89574f33464a35de63b1db2ceae87cea12dcfa51b360040567237f",
+      "ledger": 6505464,
+      "status": "SUCCESS"
+    },
+    "deployment": {
+      "hash": "d1758468b07d34105d8414bf3d0c4a62b5561439579d15f3d9452c041745927d",
+      "ledger": 6505465,
+      "status": "SUCCESS"
+    },
+    "oldTrust": {
+      "hash": "dfa195b021f0a4da865ca0a0b5092471867e0f1aff9be1d52de8c4ae738f2675",
+      "ledger": 6505441,
+      "status": "SUCCESS"
+    },
+    "newTrust": {
+      "hash": "5ee61a91f519df38d6cca39cda2106f9ba24ab3f0687b64a8a5a441b46d618b4",
+      "ledger": 6505442,
+      "status": "SUCCESS"
+    },
+    "approveOld": {
+      "hash": "8d52b1213b5db9c376a18f8d2f185a8a4d147ea0e7fbcdab72f951b1e4c33d3c",
+      "ledger": 6505466,
+      "status": "SUCCESS"
+    },
+    "rotated": {
+      "hash": "aab58908bf4b9ae85a0677142fc5ff55a4445129137939546f0733a43d47e6be",
+      "ledger": 6505484,
+      "status": "SUCCESS"
+    },
+    "received": {
+      "hash": "2842b0b9681b6ad19195eba6933c3ad9dbbf29c6058a819618c86774abdf36b6",
+      "ledger": 6505681,
+      "status": "SUCCESS"
+    },
+    "stale": {
+      "hash": "732a815c6f058e3f855ce8b1523b3d76939bf84582a866bb0e40804086cf6a6b",
+      "ledger": 6505682,
+      "status": "FAILED",
+      "code": 4
+    },
+    "approveNew": {
+      "hash": "02fba2d39c921e616d83893aa9a1153e5eb33264cc60f233ba058f0213d69a2a",
+      "ledger": 6505683,
+      "status": "SUCCESS"
+    },
+    "paid": {
+      "hash": "d66b8de5dee2289dd7248cd76a94f8df2ef2354d251b34a348baefd5896a46a0",
+      "ledger": 6505684,
+      "status": "SUCCESS"
+    },
+    "duplicate": {
+      "hash": "227a29d2d1f4b5c5e1a906aecb67f8420086d19c7549a59acfa0b0891b042fd1",
+      "ledger": 6505685,
+      "status": "FAILED",
+      "code": 5
+    }
+  },
+  "replaySimulation": {
+    "code": 2,
+    "ledger": 6505688
+  }
+}

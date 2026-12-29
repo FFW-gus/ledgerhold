@@ -1,5 +1,5 @@
 [workspace]
-members = ["contracts/fleet", "contracts/processor-v1", "contracts/processor-v2"]
+members = ["contracts/fleet", "contracts/processor-v1", "contracts/processor-v2", "contracts/inbound"]
 resolver = "2"
 
 [package]

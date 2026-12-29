@@ -1,0 +1,15 @@
+[package]
+name = "ledgerhold-inbound"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { version = "=30.1.0", features = ["hazmat-address"] }
+
+[dev-dependencies]
+soroban-sdk = { version = "=30.1.0", features = ["testutils"] }

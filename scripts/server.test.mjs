@@ -55,3 +55,12 @@ test('foreign POST, out-of-order settlement and private files are refused', asyn
     assert.equal((await fetch(base + path)).status, 404);
   }
 });
+
+test('the cross-chain replay is read only and the signing journal is private', async () => {
+  const page = await fetch(base + '/wild');
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /One invoice, two networks/);
+  assert.equal((await fetch(base + '/wild.mjs')).status, 200);
+  assert.equal((await fetch(base + '/wild', { method: 'POST' })).status, 404);
+  assert.equal((await fetch(base + '/.ledgerhold-wild/session.json')).status, 404);
+});

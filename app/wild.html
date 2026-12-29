@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1517">
+  <title>LedgerHold · Cross-chain invoice</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/wild.css">
+  <script type="module" src="/wild.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="wordmark" href="/">LedgerHold</a>
+      <nav aria-label="Demo">
+        <a href="/">Processor upgrade</a><a href="/direct">Address change</a>
+        <a href="/wild" aria-current="page">Cross-chain invoice</a>
+      </nav>
+      <span class="network"><i></i>Testnet replay</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="kicker">Ethereum Sepolia → Stellar Testnet</p>
+      <h1>One invoice, two networks</h1>
+    </div>
+    <p id="replay-status" role="status">Loading the recorded run…</p>
+    <div class="layout" id="replay-view" hidden>
+      <div class="stack">
+        <section class="panel hero" id="stage" data-tone="ready" aria-live="polite">
+          <div class="line"><p class="badge" id="stage-status"></p><span class="mono" id="step-position"></span></div>
+          <h2 id="stage-name"></h2>
+          <p id="stage-description"></p>
+          <a id="stage-link" class="link proof-link" target="_blank" rel="noopener">Open transaction</a>
+          <dl class="balances">
+            <div><dt>Vault</dt><dd id="vault-balance"></dd></div>
+            <div><dt>Old address</dt><dd id="old-balance"></dd></div>
+            <div><dt>New address</dt><dd id="new-balance"></dd></div>
+          </dl>
+          <div class="line"><button class="replay-button" id="prev">Previous</button><button class="replay-button" id="next">Next step</button></div>
+        </section>
+        <section class="panel">
+          <h3>Deployed contract</h3>
+          <a id="vault-link" class="link proof-link" target="_blank" rel="noopener"></a>
+        </section>
+      </div>
+      <section class="panel">
+        <h3>Transaction timeline</h3>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

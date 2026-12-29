@@ -1,0 +1,18 @@
+#replay-status { color:var(--dim); margin-bottom:18px }
+#stage-description { color:var(--light); max-width:620px }
+.proof-link { display:block; margin-top:12px; overflow-wrap:anywhere }
+.balances { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:24px 0 }
+.balances div { border:1px solid var(--line); background:var(--panel); border-radius:9px; padding:10px }
+.balances dt { color:var(--dim); font-size:12px }
+.balances dd { margin:5px 0 0; font:500 clamp(12px,2vw,18px) var(--mono); color:var(--accent) }
+.replay-button { background:var(--tint); border:1px solid var(--accent); color:var(--accent); padding:7px 12px; border-radius:7px; font-size:13px }
+.replay-button:disabled { visibility:hidden }
+.timeline { padding-left:1.55em; margin:12px 0 0; color:var(--dim) }
+.timeline li { padding:7px 0 }
+.timeline button { color:var(--light); text-align:left }
+.timeline button[aria-current] { color:var(--mint); font-weight:650 }
+@media (max-width:560px) {
+  .bar { flex-wrap:wrap; padding:14px 0; gap:9px 16px }
+  .bar nav { order:3; width:100%; min-height:36px; gap:18px; font-size:12px }
+  .balances div { padding:7px }
+}

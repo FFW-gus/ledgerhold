@@ -3,17 +3,22 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node app/server.mjs",
     "demo": "node scripts/demo.mjs",
     "demo:direct": "node scripts/demo.mjs --direct",
+    "demo:wild": "node scripts/wild-demo.mjs",
     "test": "node --test scripts/*.test.mjs",
     "test:policy": "node scripts/policy.mjs",
-    "verify:proof": "node scripts/verify-proof.mjs"
+    "verify:proof": "node scripts/verify-proof.mjs",
+    "verify:wild": "node scripts/verify-wild.mjs"
   },
   "dependencies": {
-    "@stellar/stellar-sdk": "17.5.0"
+    "@stellar/stellar-sdk": "17.5.0",
+    "viem": "2.58.16"
   },
   "overrides": {
     "@stellar/stellar-sdk": {
